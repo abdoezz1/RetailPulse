@@ -1,0 +1,33 @@
+# Data pipeline configuration (Milestone 1).
+# Paths are relative to the repository root.
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+raw_files:
+  train: train.csv
+  features: features.csv
+  stores: stores.csv
+
+outputs:
+  canonical: canonical_sales.parquet
+  splits: splits.json
+  validation_report: validation_report.json
+  metadata: processing_metadata.json
+
+# Chronological split over the distinct weekly periods (never random).
+# Fractions must sum to 1. Weeks are assigned in date order: train, then validation, then test.
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+
+# Rules for our own `is_peak_shopping_week` flag (Walmart's `is_holiday` is kept unchanged).
+# A week is identified by its end date (a Friday) and covers the 7 days ending on that date.
+peak_shopping_weeks:
+  thanksgiving_week: true          # the week containing US Thanksgiving (4th Thursday of November)
+  pre_christmas_week_end:          # the week whose end date falls in this range (inclusive)
+    month: 12
+    first_day: 18
+    last_day: 24

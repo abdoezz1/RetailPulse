@@ -1,0 +1,44 @@
+# --- Data (never commit datasets; see data/README.md) ---
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+*.zip
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- ML artifacts ---
+mlruns/
+mlartifacts/
+artifacts/
+
+# --- Frontend ---
+node_modules/
+dist/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
